@@ -3,3 +3,6 @@
 .env
 .phpunit.result.cache
 /database/database.sqlite
+/AGENTS.md
+/AGENTS_TESTER.md
+/requests.http
