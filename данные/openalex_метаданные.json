@@ -1,0 +1,35 @@
+{
+  "created": "2026-10-20T13:59:12",
+  "source": "OpenAlex Works API",
+  "start_year": 2020,
+  "end_year": 2026,
+  "type_filter": "article|review",
+  "queries": {
+    "forest_ml": "(\"remote sensing\" OR \"earth observation\" OR satellite) AND (\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\") AND (forest OR deforestation OR \"forest cover\")",
+    "forest_carbon_ml": "(forest OR biomass) AND carbon AND (\"remote sensing\" OR satellite) AND (\"machine learning\" OR \"deep learning\")",
+    "land_cover_ml": "(\"land cover\" OR \"land use\") AND (\"remote sensing\" OR satellite) AND (\"machine learning\" OR \"deep learning\")",
+    "rs_foundation": "(\"remote sensing\" OR \"earth observation\") AND (\"foundation model\" OR transformer OR \"self-supervised\")",
+    "russian_forest_rs": "(forest OR \"forest cover\" OR \"land cover\") AND (\"remote sensing\" OR satellite) AND (Russia OR Russian OR Siberia OR \"Russian Federation\")",
+    "africa_forest_ml": "(forest OR deforestation OR \"forest cover\") AND (\"remote sensing\" OR satellite) AND (\"machine learning\" OR \"deep learning\") AND (Africa OR Kenya OR Ethiopia OR Nigeria OR Ghana OR Tanzania OR Uganda OR Cameroon OR \"South Africa\" OR Morocco OR Senegal OR \"Côte d'Ivoire\" OR Zambia OR Zimbabwe OR Mozambique OR Madagascar)",
+    "latin_america_forest_ml": "(forest OR deforestation OR \"forest cover\") AND (\"remote sensing\" OR satellite) AND (\"machine learning\" OR \"deep learning\") AND (Brazil OR Amazon OR Colombia OR Peru OR Mexico OR Chile OR Argentina OR Ecuador OR Bolivia OR Venezuela OR \"Latin America\")",
+    "central_asia_forest_ml": "(forest OR deforestation OR \"forest cover\") AND (\"remote sensing\" OR satellite) AND (\"machine learning\" OR \"deep learning\") AND (Kazakhstan OR Uzbekistan OR Kyrgyzstan OR Tajikistan OR Turkmenistan OR \"Central Asia\")",
+    "russian_language_forest_rs": "(forest OR \"forest cover\" OR deforestation OR \"land cover\") AND (\"remote sensing\" OR satellite)"
+  },
+  "query_totals": {
+    "forest_ml": 9826,
+    "forest_carbon_ml": 1327,
+    "land_cover_ml": 4689,
+    "rs_foundation": 5193,
+    "russian_forest_rs": 589,
+    "africa_forest_ml": 542,
+    "latin_america_forest_ml": 413,
+    "central_asia_forest_ml": 49,
+    "russian_language_forest_rs": 230
+  },
+  "unique_records": 17902,
+  "with_doi": 17570,
+  "with_abstract": 15040,
+  "with_country": 16460,
+  "russian_affiliation": 606,
+  "elapsed_seconds": 17.4
+}
