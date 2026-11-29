@@ -24,14 +24,14 @@ API `select`: `id, doi, title, publication_year, publication_date, type, languag
 
 ## Фильтр лесного ML-поднабора
 
-- Лесные термины: `forest, forests, deforestation, afforestation, reforestation, woodland, tree cover, mangrove, silviculture, boreal forest, tropical forest, forest cover, forest inventory, forest fire, forest canopy, forest biomass`; слово `forest` внутри `random forest` и `random forests` не считается лесным термином — перед проверкой вырезается шаблоном `\brandom\s+forests?\b`. Дефисные написания `random-forest` этот шаблон не вырезает; пять таких работ прошли отбор (оговорка в статье).
+- Лесные термины: `forest, forests, deforestation, afforestation, reforestation, woodland, tree cover, mangrove, silviculture, boreal forest, tropical forest, forest cover, forest inventory, forest fire, forest canopy, forest biomass`; слово `forest` внутри `random forest` и `random forests` не считается лесным термином — перед проверкой вырезается шаблоном `\brandom\s+forests?\b`.
 - ML-термины: `machine learning, deep learning, random forest, neural network, support vector, xgboost, convolutional, cnn, u-net, transformer, artificial intelligence, classifier, gradient boosting, lstm, foundation model, regression tree`.
 - Если лесной термин есть в названии — работа включается. Иначе требуется ≥ 3 вхождения лесных терминов в названии/аннотации/ключевых словах и отсутствие исключающего термина в названии.
 - Исключающие термины в названии: `crop, cropland, agricultur, irrigat, urban, soil salin, saline, electron content, green space, banana, yield, PM2, NO2, biodiversity, species distribution, land surface temperature, black carbon, mortality burden, wheat, fertiliz, nitrogen, plant traits, wildland fire`.
 
 ## Семейства методов (Python re, без учёта регистра)
 
-- RF: `\brandom forests?\b`
+- RF: `\brandom\s*forests?\b` (учитывает слитные написания `randomforest`; дефисные `random-forest` — нет)
 - SVM: `\bsvm\b|support vector`
 - GBM/XGBoost: `xgboost|\bxgb\b|lightgbm|catboost|gradient boost|boosted regression`
 - kNN: `\bknn\b|k-nearest|nearest neighbo`

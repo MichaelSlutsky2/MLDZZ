@@ -99,19 +99,21 @@ def fig_task_method():
     methods = [key for key in rows[0].keys() if key not in ("задача", "n")]
     tasks = [f"{row['задача']} (n={row['n']})" for row in rows]
     matrix = np.array([[float(row[m]) for m in methods] for row in rows])
-    fig, ax = plt.subplots(figsize=(8.2, 3.8))
+    # Ширина 6,1 дюйма = 15,5 см при вставке в статью; шрифты не масштабируются.
+    fig, ax = plt.subplots(figsize=(6.1, 3.2))
     im = ax.imshow(matrix, cmap="YlOrRd", aspect="auto", vmin=0, vmax=max(45, matrix.max()))
     ax.set_xticks(range(len(methods)))
-    ax.set_xticklabels(methods, rotation=45, ha="right", fontsize=6.8)
+    ax.set_xticklabels(methods, rotation=90, ha="center", fontsize=7.0)
     ax.set_yticks(range(len(tasks)))
-    ax.set_yticklabels(tasks, fontsize=7.2)
+    ax.set_yticklabels(tasks, fontsize=7.0)
     for i in range(matrix.shape[0]):
         for j in range(matrix.shape[1]):
             if matrix[i, j] >= 3:
-                ax.text(j, i, f"{matrix[i, j]:.0f}", ha="center", va="center", fontsize=6.2)
-    ax.set_title("Задача × метод, 2010–2025: доля работ задачи с упоминанием метода, %")
-    fig.colorbar(im, ax=ax, fraction=0.03, pad=0.02)
-    fig.tight_layout()
+                ax.text(j, i, f"{matrix[i, j]:.0f}", ha="center", va="center", fontsize=6.6)
+    ax.set_title("Задача × метод, 2010–2025: доля работ задачи с упоминанием метода, %", fontsize=7.8)
+    cb = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.02)
+    cb.ax.tick_params(labelsize=7.0)
+    fig.tight_layout(pad=0.3)
     fig.savefig(os.path.join(FIG, "рис3_задача_метод_2010_2025.jpg"), format="jpg", pil_kwargs={"quality": 95})
     plt.close(fig)
 
@@ -121,19 +123,21 @@ def fig_data_method():
     methods = [key for key in rows[0].keys() if key not in ("данные", "n")]
     sources = [f"{row['данные']} (n={row['n']})" for row in rows]
     matrix = np.array([[float(row[m]) if row[m] not in ("", None) else 0.0 for m in methods] for row in rows])
-    fig, ax = plt.subplots(figsize=(8.2, 2.9))
+    # Ширина 6,1 дюйма = 15,5 см при вставке в статью; шрифты не масштабируются.
+    fig, ax = plt.subplots(figsize=(6.1, 2.7))
     im = ax.imshow(matrix, cmap="YlGnBu", aspect="auto", vmin=0, vmax=max(65, matrix.max()))
     ax.set_xticks(range(len(methods)))
-    ax.set_xticklabels(methods, rotation=45, ha="right", fontsize=6.8)
+    ax.set_xticklabels(methods, rotation=90, ha="center", fontsize=7.0)
     ax.set_yticks(range(len(sources)))
-    ax.set_yticklabels(sources, fontsize=7.2)
+    ax.set_yticklabels(sources, fontsize=7.0)
     for i in range(matrix.shape[0]):
         for j in range(matrix.shape[1]):
             if matrix[i, j] >= 3:
-                ax.text(j, i, f"{matrix[i, j]:.0f}", ha="center", va="center", fontsize=6.2)
-    ax.set_title("Данные × метод, 2010–2025: доля работ на данных с упоминанием метода, %")
-    fig.colorbar(im, ax=ax, fraction=0.03, pad=0.02)
-    fig.tight_layout()
+                ax.text(j, i, f"{matrix[i, j]:.0f}", ha="center", va="center", fontsize=6.6)
+    ax.set_title("Данные × метод, 2010–2025: доля работ на данных с упоминанием метода, %", fontsize=7.8)
+    cb = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.02)
+    cb.ax.tick_params(labelsize=7.0)
+    fig.tight_layout(pad=0.3)
     fig.savefig(os.path.join(FIG, "рис4_данные_метод_2010_2025.jpg"), format="jpg", pil_kwargs={"quality": 95})
     plt.close(fig)
 

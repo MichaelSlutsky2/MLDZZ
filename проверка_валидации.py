@@ -15,7 +15,7 @@ DATA = os.path.join(BASE, "данные", "методы_эволюция")
 CORPUS = os.path.join(BASE, "данные", "openalex_статьи_лес_ML_2010_2025.csv")
 
 FAMILIES = {
-    "RF": r"\brandom forests?\b",
+    "RF": r"\brandom\s*forests?\b",
     "SVM": r"\bsvm\b|support vector",
     "GBM/XGBoost": r"xgboost|\bxgb\b|lightgbm|catboost|gradient boost|boosted regression",
     "kNN": r"\bknn\b|k-nearest|nearest neighbo",

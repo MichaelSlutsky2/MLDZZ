@@ -19,7 +19,7 @@ N = len(rows)
 print(f'Поднабор 2020-2025: n = {N}')
 
 FAMILIES = OrderedDict([
-    ('RF', r'\brandom forests?\b'),
+    ('RF', r'\brandom\s*forests?\b'),
     ('SVM', r'\bsvm\b|support vector'),
     ('GBM/XGBoost', r'xgboost|\bxgb\b|lightgbm|catboost|gradient boost|boosted regression'),
     ('kNN', r'\bknn\b|k-nearest|nearest neighbo'),
@@ -234,7 +234,7 @@ with open(os.path.join(OUT, 'матрица_данные_метод.csv'), 'w', 
 # --- 5. страна x семейство (кем применяется) ---
 print('\n=== СТРАНА x СУПЕРСЕМЕЙСТВО (первый автор, %) ===')
 countries = Counter(r['first_country'] for r in rows if r['first_country'])
-top_c = [c for c, _ in countries.most_common(8)]
+top_c = [c for c, _ in countries.most_common(9)]
 with open(os.path.join(OUT, 'матрица_страна_семейство.csv'), 'w', newline='') as f:
     w = csv.writer(f)
     w.writerow(['страна','n'] + list(SUPER.keys()))

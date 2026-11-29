@@ -25,7 +25,7 @@ PERIODS = OrderedDict([
 LOCALE = Locale("ru")
 
 FAMILIES = OrderedDict([
-    ("RF", r"\brandom forests?\b"),
+    ("RF", r"\brandom\s*forests?\b"),
     ("SVM", r"\bsvm\b|support vector"),
     ("GBM/XGBoost", r"xgboost|\bxgb\b|lightgbm|catboost|gradient boost|boosted regression"),
     ("kNN", r"\bknn\b|k-nearest|nearest neighbo"),
@@ -224,10 +224,10 @@ def main():
         })
     save_csv("страны_2010_2025.csv", ["код", "страна", "n", "доля_%"], country_rows)
 
-    # 6. Страна × суперсемейство, топ-8
-    top8 = [code for code, _ in country_counts.most_common(8)]
+    # 6. Страна × суперсемейство, топ-9 (включая Индонезию при равенстве с Кореей)
+    top9 = [code for code, _ in country_counts.most_common(9)]
     country_super = []
-    for code in top8:
+    for code in top9:
         cro = [row for row in rows if primary_country(row) == code]
         item = {"код": code, "страна": country_name(code), "n": len(cro)}
         for sname, members in SUPER.items():
