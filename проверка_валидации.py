@@ -24,14 +24,14 @@ FAMILIES = {
     "CNN": r"(?<![\w-])cnn\b|convolutional neural",
     "U-Net": r"u-?net",
     "DeepLab": r"deeplab",
-    "YOLO/детекция": r"\byolo|faster r-?cnn|mask r-?cnn|\br-?cnn\b|rcnn",
+    "YOLO/R-CNN (детекция)": r"\byolo|faster r-?cnn|mask r-?cnn|\br-?cnn\b|rcnn",
     "LSTM/RNN": r"lstm|\brnn\b|recurrent neural|\bgru\b|gated recurrent|bilstm",
     "перенос обучения": r"transfer learning|fine-tun|fine-tuning",
     "трансформеры": r"transformer",
     "фунд. модели": r"foundation model|satmae|prithvi|alphaearth",
     "GAN": r"\bgan\b|generative adversarial",
     "PointNet": r"pointnet",
-    "ансамбли": r"ensemble|stacking|blending",
+    "ансамбли": r"ensemble|stacking|blending|bagging",
 }
 
 LABEL_MAP = {
@@ -39,7 +39,7 @@ LABEL_MAP = {
     "GBM_XGBoost": "GBM/XGBoost",
     "LSTM_RNN": "LSTM/RNN",
     "U_Net": "U-Net",
-    "YOLO": "YOLO/детекция",
+    "YOLO": "YOLO/R-CNN (детекция)",
     "перенос_обучения": "перенос обучения",
     "фунд_модели": "фунд. модели",
 }

@@ -60,9 +60,20 @@ def main():
     rows_2025 = [row for row in rows if row["year"] in {str(year) for year in range(2010, 2026)}]
     save(DATA / "openalex_статьи_2010_2025.csv", rows_2025)
 
-    forest_ml = [row for row in rows_2025 if otbor.is_forest(row) and otbor.ML_TERMS.search(otbor.full_text(row))]
+    forest_ml = [
+        row for row in rows_2025
+        if otbor.is_forest(row) and otbor.ML_TERMS.search(otbor.full_text(row)) and row["abstract"].strip()
+    ]
     forest_ml.sort(key=lambda row: (row["year"], row["openalex_id"]))
     save(DATA / "openalex_статьи_лес_ML_2010_2025.csv", forest_ml)
+
+    forest_ml_2026 = [
+        row for row in rows
+        if "2020" <= row["year"] <= "2026"
+        and otbor.is_forest(row) and otbor.ML_TERMS.search(otbor.full_text(row)) and row["abstract"].strip()
+    ]
+    forest_ml_2026.sort(key=lambda row: (row["year"], row["openalex_id"]))
+    save(DATA / "openalex_статьи_лес_ML.csv", forest_ml_2026)
 
     by_year = Counter(int(row["year"]) for row in rows_2025)
     by_year_ml = Counter(int(row["year"]) for row in forest_ml)
@@ -73,7 +84,8 @@ def main():
         print(f"{year} | {by_year.get(year, 0)} | {by_year_ml.get(year, 0)}")
 
     print("")
-    print("Контроль 2020-2025:", sum(by_year_ml.get(year, 0) for year in range(2020, 2026)), "(ожидалось 1814)")
+    print(f"Лесной ML 2020-2026: {len(forest_ml_2026)}")
+    print("Контроль 2020-2025:", sum(by_year_ml.get(year, 0) for year in range(2020, 2026)), "(ожидалось 1636)")
     print("С DOI в лесном ML:", sum(1 for row in forest_ml if row["doi"]))
     print("С аффилиацией в лесном ML:", sum(1 for row in forest_ml if row["country_codes"]))
     print("С аннотацией в лесном ML:", sum(1 for row in forest_ml if row["abstract"]))

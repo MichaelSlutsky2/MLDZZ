@@ -39,7 +39,7 @@ ML_TERMS = re.compile(
     re.IGNORECASE,
 )
 
-RANDOM_FOREST = re.compile(r"\brandom\s+forest\b", re.IGNORECASE)
+RANDOM_FOREST = re.compile(r"\brandom\s+forests?\b", re.IGNORECASE)
 
 METHODS = [
     ("foundation", r"foundation model|transformer|self-supervised|satmae|prithvi"),

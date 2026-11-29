@@ -24,7 +24,7 @@ API `select`: `id, doi, title, publication_year, publication_date, type, languag
 
 ## Фильтр лесного ML-поднабора
 
-- Лесные термины: `forest, forests, deforestation, afforestation, reforestation, woodland, tree cover, mangrove, silviculture, boreal forest, tropical forest, forest cover, forest inventory, forest fire, forest canopy, forest biomass`; слово `forest` внутри `random forest` не считается лесным термином.
+- Лесные термины: `forest, forests, deforestation, afforestation, reforestation, woodland, tree cover, mangrove, silviculture, boreal forest, tropical forest, forest cover, forest inventory, forest fire, forest canopy, forest biomass`; слово `forest` внутри `random forest` и `random forests` не считается лесным термином — перед проверкой вырезается шаблоном `\brandom\s+forests?\b`.
 - ML-термины: `machine learning, deep learning, random forest, neural network, support vector, xgboost, convolutional, cnn, u-net, transformer, artificial intelligence, classifier, gradient boosting, lstm, foundation model, regression tree`.
 - Если лесной термин есть в названии — работа включается. Иначе требуется ≥ 3 вхождения лесных терминов в названии/аннотации/ключевых словах и отсутствие исключающего термина в названии.
 - Исключающие термины в названии: `crop, cropland, agricultur, irrigat, urban, soil salin, saline, electron content, green space, banana, yield, PM2, NO2, biodiversity, species distribution, land surface temperature, black carbon, mortality burden, wheat, fertiliz, nitrogen, plant traits, wildland fire`.
@@ -40,18 +40,18 @@ API `select`: `id, doi, title, publication_year, publication_date, type, languag
 - CNN: `(?<![\w-])cnn\b|convolutional neural`
 - U-Net: `u-?net`
 - DeepLab: `deeplab`
-- YOLO/детекция: `\byolo|faster r-?cnn|mask r-?cnn|\br-?cnn\b|rcnn`
+- YOLO/R-CNN (детекция): `\byolo|faster r-?cnn|mask r-?cnn|\br-?cnn\b|rcnn`
 - LSTM/RNN: `lstm|\brnn\b|recurrent neural|\bgru\b|gated recurrent|bilstm`
 - Перенос обучения (строгий): `transfer learning|fine-tun|fine-tuning`
 - Трансформеры: `transformer`
 - Фундаментальные модели (строгий): `foundation model|satmae|prithvi|alphaearth`
 - GAN: `\bgan\b|generative adversarial`
 - PointNet: `pointnet`
-- Ансамбли: `ensemble|stacking|blending`
+- Ансамбли: `ensemble|stacking|blending|bagging`
 - Клеточные автоматы: `ca-?markov|cellular automata|\blcm\b|molusce|land change modeler`
 
 ## Задачи и данные
 
-- Задачи: покров/классификация `forest cover|land cover|land use|lulc|classification|mapping`; биомасса/углерод `biomass|carbon|\bagb\b|aboveground|carbon stock`; пожары `\bfire|burn|wildfire`; повреждения `disturbance|damage|pest|disease|windthrow|bark beetle|mortality|insect`; детекция крон `crown|individual tree|tree detection|tree counting|tree count`; видовой состав `species`; прогноз `forecast|future|projection|scenario|simulat`.
+- Задачи: покров/землепользование `forest cover|land cover|land use|lulc`; классификация/mapping (без работ о покрове) `classification|mapping`; биомасса/углерод `biomass|carbon|\bagb\b|aboveground|carbon stock`; пожары `\bfire|burn|wildfire`; повреждения `disturbance|damage|pest|disease|windthrow|bark beetle|mortality|insect`; детекция крон `crown|individual tree|tree detection|tree counting|tree count`; видовой состав `species`; прогноз `forecast|future|projection|scenario|simulat`.
 - Тематические блоки: углерод/биомасса `carbon|biomass`; прогноз/сценарии `forecast|projection|scenario|ca-ann|lcm|molusce|cnn-lstm`; валидация/неопределённость `validation|accuracy|uncertainty|conformal`; временные ряды `time series|temporal|multi-temporal|landsat archive`; самоконтролируемое обучение `self-supervised`.
-- Данные: Sentinel (Sentinel-1 и Sentinel-2) `sentinel`; Landsat `landsat`; SAR `\bsar\b|radar|sentinel-1|palsar|radarsat|\balos\b`; LiDAR `lidar|gedi|icesat|laser scanning|\bals\b`; БПЛА `uav|drone|unmanned aerial`; GEE `google earth engine|\bgee\b`. Для строки «SAR/LiDAR» в табл. 2 используется объединённый паттерн `lidar|\bsar\b|sentinel-1|radar|gedi|biomass mission`.
+- Данные: Sentinel (Sentinel-1 и Sentinel-2) `sentinel`; Landsat `landsat`; SAR `\bsar\b|radar|sentinel-1|palsar|radarsat|\balos\b`; LiDAR `lidar|gedi|icesat|laser scanning|\bals\b`; БПЛА `uav|drone|unmanned aerial`; GEE `google earth engine|\bgee\b` — платформа обработки, а не сенсор. Для строки «SAR/LiDAR» в табл. 2 используется объединённый паттерн `lidar|\bsar\b|sentinel-1|radar|gedi|biomass mission`.

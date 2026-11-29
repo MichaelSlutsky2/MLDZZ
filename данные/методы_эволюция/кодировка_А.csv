@@ -2,7 +2,6 @@
 1;CNN|YOLO;YOLO
 2;CNN|PointNet;
 3;DeepLab|GAN;DeepLab|GAN
-4;CNN|YOLO;
 5;RF|YOLO;RF|YOLO
 6;;
 7;RF|SVM|GBM_XGBoost|регрессии;RF|SVM|GBM_XGBoost|регрессии
@@ -46,7 +45,6 @@
 46;RF|SVM|GBM_XGBoost;RF|SVM|GBM_XGBoost
 47;;
 48;YOLO;YOLO
-49;RF|ANN_MLP;RF|ANN_MLP
 50;фунд_модели;фунд_модели?
 51;YOLO;YOLO
 52;YOLO;YOLO
@@ -109,8 +107,6 @@
 109;SVM|CNN;SVM|CNN
 110;;
 111;CNN;CNN
-112;RF;RF
-113;RF|LSTM_RNN|трансформеры|GAN|ансамбли;RF|GAN
 114;GAN;GAN
 115;;
 116;RF;RF

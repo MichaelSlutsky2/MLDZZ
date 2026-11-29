@@ -28,14 +28,14 @@ FAMILIES = OrderedDict([
     ('CNN', r'(?<![\w-])cnn\b|convolutional neural'),
     ('U-Net', r'u-?net'),
     ('DeepLab', r'deeplab'),
-    ('YOLO/детекция', r'\byolo|faster r-?cnn|mask r-?cnn|\br-?cnn\b|rcnn'),
+    ('YOLO/R-CNN (детекция)', r'\byolo|faster r-?cnn|mask r-?cnn|\br-?cnn\b|rcnn'),
     ('LSTM/RNN', r'lstm|\brnn\b|recurrent neural|\bgru\b|gated recurrent|bilstm'),
     ('перенос обучения', r'transfer learning|fine-tun|fine-tuning'),
     ('трансформеры', r'transformer'),
     ('фунд. модели', r'foundation model|satmae|prithvi|alphaearth'),
     ('GAN', r'\bgan\b|generative adversarial'),
     ('PointNet', r'pointnet'),
-    ('ансамбли', r'ensemble|stacking|blending'),
+    ('ансамбли', r'ensemble|stacking|blending|bagging'),
 ])
 CONTRAST = OrderedDict([
     ('CA-Markov/LCM', r'ca-?markov|cellular automata|\blcm\b|molusce|land change modeler'),
@@ -44,13 +44,15 @@ CONTRAST = OrderedDict([
 SUPER = OrderedDict([
     ('Классический ML', ['RF', 'SVM', 'GBM/XGBoost', 'kNN', 'регрессии']),
     ('Классические нейросети', ['ANN/MLP']),
-    ('Глубокое обучение', ['CNN', 'U-Net', 'DeepLab', 'YOLO/детекция', 'PointNet']),
+    ('Глубокое обучение', ['CNN', 'U-Net', 'DeepLab', 'YOLO/R-CNN (детекция)', 'PointNet']),
     ('Трансформеры и перенос', ['трансформеры', 'фунд. модели', 'перенос обучения']),
     ('Ансамбли', ['ансамбли']),
 ])
 
+COVER = r'forest cover|land cover|land use|lulc'
 TASKS = OrderedDict([
-    ('покров/классификация', r'forest cover|land cover|land use|lulc|classification|mapping'),
+    ('покров/землепользование', COVER),
+    ('классификация/mapping', r'classification|mapping'),
     ('биомасса/углерод', r'biomass|carbon|\bagb\b|aboveground|carbon stock'),
     ('пожары', r'\bfire|burn|wildfire'),
     ('повреждения', r'disturbance|damage|pest|disease|windthrow|bark beetle|mortality|insect'),
@@ -205,6 +207,8 @@ with open(os.path.join(OUT, 'матрица_задача_метод.csv'), 'w', 
     w.writerow(['задача','n_задачи'] + list(FAMILIES.keys()))
     for tname, tpat in TASKS.items():
         tro = hits(rows, tpat)
+        if tname == 'классификация/mapping':
+            tro = [r for r in tro if not re.search(COVER, full_text(r))]
         task_method[tname] = {'n': len(tro)}
         for mname, mpat in FAMILIES.items():
             k = sum(1 for r in tro if re.search(mpat, full_text(r)))

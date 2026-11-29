@@ -4,7 +4,6 @@ ANN/MLP,FN,93,Monitoring changes of forest height in California
 ANN/MLP,FN,131,The Use of Remotely Sensed Data and Polish NFI Plots for Prediction of Growing Stock Volume Using Different Predictive Methods
 CNN,FP,1,Satellite-Based Forest Stand Detection Using Artificial Intelligence
 CNN,FP,2,"Digital Innovation in Forest Science: Applications of Artificial Intelligence, Remote Sensing and Smart Monitoring Systems for Ecosystem Conservation"
-CNN,FP,4,Novel Applications of Deep Learning in Remote Sensing Satellite Imagery: Natural Hazards and Disasters Risk Management
 CNN,FN,16,Fire-Net: A Deep Learning Framework for Active Forest Fire Detection
 CNN,FP,73,A Weakly Supervised and Self-Supervised Learning Approach for Semantic Segmentation of Land Cover in Satellite Images with National Forest Inventory Data
 CNN,FP,83,Comparison of deep learning-based models for detection of diseased trees using an image compression algorithm
@@ -14,17 +13,13 @@ CNN,FN,125,LinkNet-Spectral-Spatial-Temporal Transformer Based on Few-Shot Learn
 GAN,FN,28,A lightweight algorithm capable of accurately identifying forest fires from UAV remote sensing imagery
 GAN,FN,97,Designing the Forest of Tomorrow: Generating Virtual Trees with Adversarial Autoencoders
 LSTM/RNN,FN,92,Forest Fire Prediction Based on Long- and Short-Term Time-Series Network
-LSTM/RNN,FP,113,"RfGANNNet 2.0: A Hybrid AI Framework Integrating Random Forests, Spatio-Temporal Graph Convolution, and Physics-Guided GANs for High-Resolution Rainfall Forecasting"
 PointNet,FP,2,"Digital Innovation in Forest Science: Applications of Artificial Intelligence, Remote Sensing and Smart Monitoring Systems for Ecosystem Conservation"
 RF,FP,25,Two Decades Progress on the Application of Remote Sensing for Monitoring Tropical and Sub-Tropical Natural Forests: A Review
 SVM,FP,25,Two Decades Progress on the Application of Remote Sensing for Monitoring Tropical and Sub-Tropical Natural Forests: A Review
-YOLO/детекция,FP,4,Novel Applications of Deep Learning in Remote Sensing Satellite Imagery: Natural Hazards and Disasters Risk Management
-YOLO/детекция,FP,135,Efficient tree mapping through deep distance transform (DDT) learning
+YOLO/R-CNN (детекция),FP,135,Efficient tree mapping through deep distance transform (DDT) learning
 ансамбли,FN,19,Enhanced Multi-Dimensional and Multi-Grained Cascade Forest for Cloud/Snow Recognition Using Multispectral Satellite Remote Sensing Imagery
 ансамбли,FP,37,Forest aboveground carbon storage estimation and uncertainty analysis by coupled multi-source remote sensing data in Liaoning Province
-ансамбли,FP,49,Machine learning and dengue forecasting: Comparing random forests and artificial neural networks for predicting dengue burden at national and sub-national scales in Colombia
 ансамбли,FN,72,A Study of Precipitation Inversion in Xinjiang Region Based on FY-4A and Machine Learning Models
-ансамбли,FP,113,"RfGANNNet 2.0: A Hybrid AI Framework Integrating Random Forests, Spatio-Temporal Graph Convolution, and Physics-Guided GANs for High-Resolution Rainfall Forecasting"
 ансамбли,FP,143,Self-supervised disturbing feature reconstruction network for mangrove biomass estimation with limited data
 перенос обучения,FP,50,Leveraging Sentinel-1/2 time series and deep learning for accurate forest tree species mapping
 перенос обучения,FN,61,Comparative analysis of deep learning approaches for forest stand type classification: insights from the new VHRTreeSpecies benchmark dataset
@@ -36,7 +31,6 @@ YOLO/детекция,FP,135,Efficient tree mapping through deep distance transf
 регрессии,FN,7,Remote Sensing-Based Mapping of Senescent Leaf C:N Ratio in the Sundarbans Reserved Forest Using Machine Learning Techniques
 регрессии,FN,56,Mapping of the Canopy Openings in Mixed Beech–Fir Forest at Sentinel-2 Subpixel Level Using UAV and Machine Learning Approach
 регрессии,FN,105,Multi-Model Estimation of Forest Canopy Closure by Using Red Edge Bands Based on Sentinel-2 Images
-трансформеры,FP,113,"RfGANNNet 2.0: A Hybrid AI Framework Integrating Random Forests, Spatio-Temporal Graph Convolution, and Physics-Guided GANs for High-Resolution Rainfall Forecasting"
 фунд. модели,FN,50,Leveraging Sentinel-1/2 time series and deep learning for accurate forest tree species mapping
 фунд. модели,FN,55,Sentinel-2 forest typology mapping in Central Africa: assessing deep learning and image preprocessing effects
 фунд. модели,FN,69,Self-supervised deep learning for detection of forest disturbance types in a subtropical ecosystem using transformer and Sentinel-1 and Sentinel-2 time series data
